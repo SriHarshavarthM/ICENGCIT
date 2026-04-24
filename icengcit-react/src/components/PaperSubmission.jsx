@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const API_BASE = import.meta.env.DEV ? "http://localhost:5000" : "";
+const API_BASE = import.meta.env.VITE_API_URL;
 
 const PaperSubmission = () => {
   const [loading, setLoading] = useState(false);
@@ -28,16 +28,16 @@ const PaperSubmission = () => {
       if (!res.ok) throw new Error("Server error");
       const data = await res.json();
 
-      setFeedback({ 
-        type: 'success', 
-        message: `✓ Paper submitted! Your ID: ${data.paperId || "ICENG-XXXX"}. Confirmation sent to ${payload.email}.` 
+      setFeedback({
+        type: 'success',
+        message: `✓ Paper submitted! Your ID: ${data.paperId || "ICENG-XXXX"}. Confirmation sent to ${payload.email}.`
       });
       form.reset();
     } catch (err) {
       if (API_BASE === "") {
-        setFeedback({ 
-          type: 'success', 
-          message: "✓ Paper received! (Demo mode) — Your paper ID: ICENG-2027-DEMO. Connect backend to enable real tracking." 
+        setFeedback({
+          type: 'success',
+          message: "✓ Paper received! (Demo mode) — Your paper ID: ICENG-2027-DEMO. Connect backend to enable real tracking."
         });
         form.reset();
       } else {
@@ -92,8 +92,8 @@ const PaperSubmission = () => {
           </div>
 
           <div className="form-card reveal" id="paper-form-card">
-            <h3 style={{fontFamily: 'var(--font-head)', fontSize: '1.2rem', fontWeight: 700, marginBottom: '8px'}}>Submit Your Paper</h3>
-            <p style={{fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '28px'}}>All fields marked <span style={{color: 'var(--accent)'}}>*</span> are required.</p>
+            <h3 style={{ fontFamily: 'var(--font-head)', fontSize: '1.2rem', fontWeight: 700, marginBottom: '8px' }}>Submit Your Paper</h3>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '28px' }}>All fields marked <span style={{ color: 'var(--accent)' }}>*</span> are required.</p>
 
             <form id="paperForm" noValidate onSubmit={handleSubmit}>
               <div className="form-row">
@@ -138,7 +138,7 @@ const PaperSubmission = () => {
               </div>
               <div className="form-group">
                 <label htmlFor="p-file">Upload Paper (PDF) <span>*</span></label>
-                <input type="file" id="p-file" name="file" accept=".pdf" required style={{cursor: 'pointer'}} />
+                <input type="file" id="p-file" name="file" accept=".pdf" required style={{ cursor: 'pointer' }} />
                 <p className="form-note">Max 10 MB · IEEE format · Double-blind · 6–8 pages</p>
               </div>
               <button type="submit" className={`btn btn-primary btn-submit ${loading ? 'loading' : ''}`} disabled={loading}>

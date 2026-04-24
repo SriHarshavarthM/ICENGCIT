@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const API_BASE = import.meta.env.DEV ? "http://localhost:5000" : "";
+const API_BASE = import.meta.env.VITE_API_URL;
 
 const Registration = () => {
   const [loading, setLoading] = useState(false);
@@ -24,16 +24,16 @@ const Registration = () => {
       if (!res.ok) throw new Error("Server error");
       const data = await res.json();
 
-      setFeedback({ 
-        type: 'success', 
-        message: `✓ Registration received! ID: ${data.regId || "REG-XXXX"}. Check your email for next steps.` 
+      setFeedback({
+        type: 'success',
+        message: `✓ Registration received! ID: ${data.regId || "REG-XXXX"}. Check your email for next steps.`
       });
       form.reset();
     } catch (err) {
       if (API_BASE === "") {
-        setFeedback({ 
-          type: 'success', 
-          message: "✓ Registration recorded! (Demo mode) — ID: REG-2027-DEMO. Connect backend to enable payments." 
+        setFeedback({
+          type: 'success',
+          message: "✓ Registration recorded! (Demo mode) — ID: REG-2027-DEMO. Connect backend to enable payments."
         });
         form.reset();
       } else {
@@ -66,7 +66,7 @@ const Registration = () => {
               <li>Lunch &amp; refreshments (3 days)</li>
               <li>Certificate of presentation</li>
             </ul>
-            <a href="#registration-form" className="btn btn-outline" style={{width: '100%', justifyContent: 'center'}}>Register</a>
+            <a href="#registration-form" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>Register</a>
           </div>
 
           <div className="reg-card featured">
@@ -81,7 +81,7 @@ const Registration = () => {
               <li>Certificate of presentation</li>
               <li>Best paper nomination</li>
             </ul>
-            <a href="#registration-form" className="btn btn-primary" style={{width: '100%', justifyContent: 'center'}}>Register Now</a>
+            <a href="#registration-form" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>Register Now</a>
           </div>
 
           <div className="reg-card">
@@ -96,7 +96,7 @@ const Registration = () => {
               <li>Networking dinner (Day 1)</li>
               <li>Exhibition floor access</li>
             </ul>
-            <a href="#registration-form" className="btn btn-outline" style={{width: '100%', justifyContent: 'center'}}>Register</a>
+            <a href="#registration-form" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>Register</a>
           </div>
 
           <div className="reg-card">
@@ -109,13 +109,13 @@ const Registration = () => {
               <li>Virtual networking session</li>
               <li>Recording of all sessions</li>
             </ul>
-            <a href="#registration-form" className="btn btn-outline" style={{width: '100%', justifyContent: 'center'}}>Register</a>
+            <a href="#registration-form" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center' }}>Register</a>
           </div>
         </div>
 
         <div className="form-card reveal" id="registration-form">
-          <h3 style={{fontFamily: 'var(--font-head)', fontSize: '1.2rem', fontWeight: 700, marginBottom: '8px'}}>Complete Your Registration</h3>
-          <p style={{fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '28px'}}>You'll receive a confirmation email with payment instructions.</p>
+          <h3 style={{ fontFamily: 'var(--font-head)', fontSize: '1.2rem', fontWeight: 700, marginBottom: '8px' }}>Complete Your Registration</h3>
+          <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '28px' }}>You'll receive a confirmation email with payment instructions.</p>
 
           <form id="registrationForm" noValidate onSubmit={handleSubmit}>
             <div className="form-row">
